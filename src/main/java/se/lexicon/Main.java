@@ -40,5 +40,11 @@ public class Main {
 
         ShippingRequest heavyInternationalExpressRequest = new ShippingRequest(Destination.INTERNATIONAL, Speed.EXPRESS, 20.0);
         System.out.println("Shipping cost: " + shippingService.quote(heavyInternationalExpressRequest));
+
+        ShippingRequest domesticExpressRequest = new ShippingRequest(Destination.DOMESTIC, Speed.EXPRESS, 5.0);
+        System.out.println("Shipping cost: " + shippingService.quote(domesticExpressRequest));
+
+        ShippingRequest InternationalStandardRequest = new ShippingRequest(Destination.INTERNATIONAL, Speed.STANDARD, 5.0);
+        System.out.println("Shipping cost: " + shippingService.quote(InternationalStandardRequest));
     }
 }
