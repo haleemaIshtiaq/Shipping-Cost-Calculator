@@ -1,5 +1,6 @@
 package se.lexicon.calculator;
 
+import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
 import se.lexicon.model.Destination;
 import se.lexicon.model.ShippingRequest;
@@ -18,5 +19,10 @@ public class ExpressDomesticShipping implements ShippingCostCalculator {
     public double calculate(ShippingRequest r) {
         return 10 + 2.5 * r.weightKg();
 
+    }
+
+    @PostConstruct
+    public void init() {
+        System.out.println("ExpressDomesticShipping bean created");
     }
 }
