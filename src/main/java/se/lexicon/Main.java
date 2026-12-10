@@ -22,10 +22,28 @@ public class Main {
                 new StandardDomesticShipping(),
                 new ExpressInternationalShipping()
         );*/
-        ApplicationContext context = new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
+       // ApplicationContext context = new AnnotationConfigApplicationContext(AnnotationAppConfig.class);
+       //---------------Task 4--------------------
+        // 1. Create an empty Spring IoC container
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext();
+
+        // 2. Activate the development profile
+        context.getEnvironment().setActiveProfiles("dev");
+
+        // 3. Register the main configuration class
+        context.register(AnnotationAppConfig.class);
+
+        // 4. Initialize the container, load properties,
+        // create beans and inject dependencies
+        context.refresh();
+
+        // 5. Retrieve the ShippingService bean
+
         ShippingService shippingService = context.getBean(ShippingService.class);
 
-       // ShippingCalculatorFactory factory = new ShippingCalculatorFactory(calculators);
+
+        // ShippingCalculatorFactory factory = new ShippingCalculatorFactory(calculators);
         
         //ShippingService shippingService = new ShippingService(factory);
 
@@ -46,5 +64,6 @@ public class Main {
 
         ShippingRequest InternationalStandardRequest = new ShippingRequest(Destination.INTERNATIONAL, Speed.STANDARD, 5.0);
         System.out.println("Shipping cost: " + shippingService.quote(InternationalStandardRequest));
+        context.close();
     }
 }

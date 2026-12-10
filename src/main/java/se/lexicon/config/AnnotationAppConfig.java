@@ -7,6 +7,6 @@ import org.springframework.context.annotation.PropertySource;
 
 @Configuration
 @ComponentScan("se.lexicon.*")
-@PropertySource("classpath:application.properties")
+//@PropertySource("classpath:application.properties")
 public class AnnotationAppConfig {
 }
