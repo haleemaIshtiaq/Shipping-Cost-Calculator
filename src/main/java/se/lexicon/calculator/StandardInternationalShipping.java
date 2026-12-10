@@ -2,12 +2,21 @@ package se.lexicon.calculator;
 
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
+import se.lexicon.config.ShippingPriceConfig;
 import se.lexicon.model.Destination;
 import se.lexicon.model.ShippingRequest;
 import se.lexicon.model.Speed;
 import se.lexicon.service.ShippingCostCalculator;
 @Component
 public class StandardInternationalShipping implements ShippingCostCalculator {
+
+    private final ShippingPriceConfig priceConfig;
+
+    public StandardInternationalShipping(ShippingPriceConfig priceConfig) {
+        this.priceConfig = priceConfig;
+    }
+
+
     @Override
     public boolean supports(ShippingRequest r) {
 
@@ -16,7 +25,7 @@ public class StandardInternationalShipping implements ShippingCostCalculator {
 
     @Override
     public double calculate(ShippingRequest r) {
-        return 15 + 3.0 * r.weightKg();
+        return priceConfig.getInternationalStandardBaseCost() + priceConfig.getInternationalStandardCostPerKg()* r.weightKg();
     }
 
     @PostConstruct
